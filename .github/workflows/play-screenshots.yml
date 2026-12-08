@@ -5,7 +5,7 @@ on:
   push:
     branches: ['play/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   screenshots:
     runs-on: ubuntu-latest
@@ -74,3 +74,13 @@ jobs:
         with:
           name: play-screenshots
           path: screens/
+      - name: Save screenshots to the ci-screenshots branch
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -d screens ] && ls screens/*.png >/dev/null 2>&1 || exit 0
+          cd screens
+          git init -q . && git checkout -q -b ci-screenshots
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots of ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/ci-screenshots
