@@ -209,7 +209,7 @@
     <string name="tutorial_step_welcome_title">Welcome to Photobooth</string>
     <string name="tutorial_step_welcome_body">Photobooth is built for events: set up your event once, start the camera, then let guests capture, share, print, and replay the tutorial whenever they need it.</string>
     <string name="tutorial_step_permissions_title">Permissions</string>
-    <string name="tutorial_step_permissions_body">The app asks for **camera** access to take photos, **microphone** access for videos, and **media** access to save captures. Photos and videos stay on this device unless you upload or share them.</string>
+    <string name="tutorial_step_permissions_body">The app asks for **camera** access to take photos and **microphone** access for videos. Captures are saved to your gallery without needing access to your other photos. Photos and videos stay on this device unless you upload or share them.</string>
     <string name="tutorial_step_home_title">Home Screen</string>
     <string name="tutorial_step_home_body">Use **Start Photobooth** for the camera, **View Gallery** for finished photos, **Settings** for event setup, and **Tutorial** to replay these instructions any time. If you have not unlocked unlimited photos, **Get More Photos** opens ad rewards and purchase options.</string>
     <string name="tutorial_step_capture_title">Taking Photos</string>
