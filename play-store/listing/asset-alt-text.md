@@ -1,4 +1,4 @@
-﻿# Google Play Alt Text
+# Google Play Alt Text
 
 ## Icon
 Camera mark on a rose and gold photobooth badge.

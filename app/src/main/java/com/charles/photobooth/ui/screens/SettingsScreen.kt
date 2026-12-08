@@ -379,13 +379,37 @@ private fun UploadSettingsSection(
                 onUploadChange(it, state.upload.useAnonymousHost, state.upload.immichBaseUrl, state.upload.immichApiToken, state.upload.immichAlbumSyncEnabled, state.upload.immichAlbumId)
             },
         )
+        var showPublicLinkNotice by remember { mutableStateOf(false) }
         StyledSwitch(
             label = stringResource(R.string.settings_use_anon_host),
             checked = state.upload.useAnonymousHost,
             onCheckedChange = {
-                onUploadChange(state.upload.autoUploadEnabled, it, state.upload.immichBaseUrl, state.upload.immichApiToken, state.upload.immichAlbumSyncEnabled, state.upload.immichAlbumId)
+                if (it) {
+                    // Opt-in only, after the host has read what public links mean
+                    showPublicLinkNotice = true
+                } else {
+                    onUploadChange(state.upload.autoUploadEnabled, false, state.upload.immichBaseUrl, state.upload.immichApiToken, state.upload.immichAlbumSyncEnabled, state.upload.immichAlbumId)
+                }
             },
         )
+        if (showPublicLinkNotice) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { showPublicLinkNotice = false },
+                title = { Text(stringResource(R.string.public_links_notice_title)) },
+                text = { Text(stringResource(R.string.public_links_notice_body)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        showPublicLinkNotice = false
+                        onUploadChange(state.upload.autoUploadEnabled, true, state.upload.immichBaseUrl, state.upload.immichApiToken, state.upload.immichAlbumSyncEnabled, state.upload.immichAlbumId)
+                    }) { Text(stringResource(R.string.public_links_notice_agree)) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { showPublicLinkNotice = false }) {
+                        Text(stringResource(android.R.string.cancel))
+                    }
+                },
+            )
+        }
         if (!state.upload.useAnonymousHost) {
             StableTextField(
                 value = state.upload.immichBaseUrl,
@@ -1273,6 +1297,29 @@ private fun AboutSection(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.about_visit_website), fontWeight = FontWeight.Medium)
+        }
+        val context = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.material3.TextButton(onClick = {
+            runCatching {
+                context.startActivity(
+                    android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://chartmann1590.github.io/android-photobooth/privacy.html"),
+                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }
+        }) {
+            Text(stringResource(R.string.about_privacy_policy), color = Gold)
+        }
+        val activity = context as? android.app.Activity
+        if (!BuildConfig.WEDDING_MODE && activity != null &&
+            com.charles.photobooth.monetization.AdsInitializer.isPrivacyOptionsRequired(context)
+        ) {
+            androidx.compose.material3.TextButton(onClick = {
+                com.charles.photobooth.monetization.AdsInitializer.showPrivacyOptions(activity)
+            }) {
+                Text(stringResource(R.string.about_ad_privacy_choices), color = Gold)
+            }
         }
     }
 }

@@ -30,6 +30,10 @@ class RewardedAdManager(
 
     fun loadAd() {
         if (adUnitId.isBlank() || _state.value.isLoading || rewardedInterstitialAd != null) return
+        if (!AdsInitializer.canRequestAds(context)) {
+            _state.value = RewardedAdState(message = "Ads are unavailable until you choose your ad privacy settings.")
+            return
+        }
         _state.value = RewardedAdState(isLoading = true)
         RewardedInterstitialAd.load(
             context,

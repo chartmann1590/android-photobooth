@@ -132,3 +132,15 @@ class CatboxUploader(
         }
     }
 }
+
+/**
+ * Used when no sharing destination is set up. Public anonymous links are opt-in: the host has to
+ * turn them on in Settings, after a notice that anyone with the link can see the photo.
+ */
+class SharingNotSetUpUploader : ImageUploader {
+    override suspend fun upload(file: File): String {
+        throw IllegalStateException(
+            "Photo links are off. Turn on public photo links or set up Immich in Settings, Upload."
+        )
+    }
+}

@@ -87,7 +87,12 @@
     <string name="settings_filename_pattern">Filename pattern</string>
     <string name="settings_upload">Upload</string>
     <string name="settings_auto_upload">Auto-upload after capture</string>
-    <string name="settings_use_anon_host">Use anonymous upload host</string>
+    <string name="settings_use_anon_host">Public photo links (QR code, email, text)</string>
+    <string name="public_links_notice_title">Turn on public photo links?</string>
+    <string name="public_links_notice_body">To give guests a QR code or link, Photobooth uploads the photo or video to a free public file host (storage.to, or catbox.moe as a backup).\n\n• Anyone who has the link can view the photo.\n• Uploaded files cannot be deleted from this app.\n• Only turn this on if the people in the photos agree.\n\nYou can use your own Immich server instead, or keep this off and print or save photos only.</string>
+    <string name="public_links_notice_agree">Turn on</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_ad_privacy_choices">Ad privacy choices</string>
     <string name="settings_share_options">Share Options</string>
     <string name="settings_share_email">Show Email share</string>
     <string name="settings_share_sms">Show SMS share</string>
@@ -191,7 +196,7 @@
 
     <!-- Consent dialog -->
     <string name="consent_title">Help us improve</string>
-    <string name="consent_body">We\'d like to collect anonymous crash reports and usage data to improve Photobooth. No personal information or photos are ever shared.</string>
+    <string name="consent_body">Can Photobooth send crash reports and app usage statistics to Google Firebase to help fix problems? They include device details and app activity, never your photos. This choice does not affect ads, which use Google\'s own consent form.</string>
     <string name="consent_privacy_note">You can change this later in Settings. See our Privacy Policy for details.</string>
     <string name="consent_accept">Allow</string>
     <string name="consent_decline">No thanks</string>

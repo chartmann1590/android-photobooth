@@ -38,7 +38,7 @@ data class CaptureModeSettings(
 
 data class UploadSettings(
     val autoUploadEnabled: Boolean = false,
-    val useAnonymousHost: Boolean = true,
+    val useAnonymousHost: Boolean = false,
     val immichBaseUrl: String = "",
     val immichApiToken: String = "",
     val immichAlbumSyncEnabled: Boolean = false,

@@ -30,7 +30,7 @@ class SettingsModelsTest {
     fun `upload settings defaults`() {
         val settings = UploadSettings()
         assertFalse(settings.autoUploadEnabled)
-        assertTrue(settings.useAnonymousHost)
+        assertFalse(settings.useAnonymousHost)
         assertEquals("", settings.immichBaseUrl)
         assertEquals("", settings.immichApiToken)
         assertFalse(settings.immichAlbumSyncEnabled)
@@ -144,7 +144,7 @@ class SettingsModelsTest {
     fun `all settings composes from defaults`() {
         val settings = AllSettings()
         assertEquals("My Event", settings.event.eventName)
-        assertTrue(settings.upload.useAnonymousHost)
+        assertFalse(settings.upload.useAnonymousHost)
         assertEquals(587, settings.smtp.port)
         assertTrue(settings.camera.useFrontCamera)
         assertTrue(settings.share.enableEmailShare)

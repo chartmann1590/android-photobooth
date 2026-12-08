@@ -12,6 +12,7 @@ import com.charles.photobooth.BuildConfig
 import com.charles.photobooth.data.MediaType
 import com.charles.photobooth.data.PhotoEntity
 import com.charles.photobooth.network.AnonymousUploader
+import com.charles.photobooth.network.SharingNotSetUpUploader
 import com.charles.photobooth.network.ImageUploader
 import com.charles.photobooth.network.ImmichUploader
 import com.charles.photobooth.network.WeddingUploaderProvider
@@ -138,8 +139,10 @@ class CaptureViewModel(
             WeddingUploaderProvider.uploaderOrNull() ?: AnonymousUploader()
         } else if (!uploadSettings.useAnonymousHost && uploadSettings.isImmichConfigured) {
             ImmichUploader(uploadSettings)
-        } else {
+        } else if (uploadSettings.useAnonymousHost) {
             AnonymousUploader()
+        } else {
+            SharingNotSetUpUploader()
         }
 
     fun startCountdown() {

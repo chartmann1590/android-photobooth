@@ -68,6 +68,11 @@ class MainActivity : ComponentActivity() {
             WindowCompat.setDecorFitsSystemWindows(window, false)
         }
 
+        if (!BuildConfig.WEDDING_MODE) {
+            // Google's ad consent form (where required) before any ad is requested
+            com.charles.photobooth.monetization.AdsInitializer.gatherConsent(this)
+        }
+
         setContent {
             PhotoboothTheme {
                 Surface(color = DarkBackground) {
@@ -142,14 +147,9 @@ private fun MainEntry() {
 }
 
 private fun requiredPermissions(): Array<String> {
-    val perms = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        perms.add(Manifest.permission.READ_MEDIA_IMAGES)
-        perms.add(Manifest.permission.READ_MEDIA_VIDEO)
-    } else {
-        perms.add(Manifest.permission.READ_EXTERNAL_STORAGE)
-    }
-    return perms.toTypedArray()
+    // Photos and videos are kept in the app's own folder and saved to the gallery through
+    // MediaStore, so no broad photo or video access is needed.
+    return arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
 }
 
 private fun allGranted(context: android.content.Context): Boolean {

@@ -289,7 +289,7 @@ class SettingsRepository(private val context: Context) {
 
         val upload = UploadSettings(
             autoUploadEnabled = (this[Keys.UPLOAD_AUTO_ENABLED] ?: if (BuildConfig.WEDDING_MODE) "true" else "false").toBooleanStrictOrNull() ?: BuildConfig.WEDDING_MODE,
-            useAnonymousHost = (this[Keys.UPLOAD_USE_ANON] ?: if (BuildConfig.WEDDING_MODE) "false" else "true").toBooleanStrictOrNull() ?: !BuildConfig.WEDDING_MODE,
+            useAnonymousHost = (this[Keys.UPLOAD_USE_ANON] ?: "false").toBooleanStrictOrNull() ?: false,
             immichBaseUrl = (this[Keys.IMMICH_BASE_URL] ?: defaultImmichUrl).ifBlank { defaultImmichUrl },
             immichApiToken = savedImmichToken.ifBlank { defaultImmichToken },
             immichAlbumSyncEnabled = (this[Keys.IMMICH_ALBUM_SYNC_ENABLED] ?: defaultAlbumSync.toString()).toBooleanStrictOrNull() ?: defaultAlbumSync,

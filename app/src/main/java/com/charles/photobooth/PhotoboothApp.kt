@@ -40,8 +40,7 @@ class PhotoboothApp : Application() {
         }
         if (!BuildConfig.WEDDING_MODE) {
             val consent = runBlocking { getConsentStatus() }
-            FirebaseCrashlytics.getInstance()
-                .setCrashlyticsCollectionEnabled(consent == ConsentStatus.GRANTED)
+            applyAnalyticsConsent(consent == ConsentStatus.GRANTED)
         }
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             BuiltInWeddingFrame.ensureSeeded(this@PhotoboothApp)
@@ -65,8 +64,16 @@ class PhotoboothApp : Application() {
             prefs[key] = granted
         }
         if (!BuildConfig.WEDDING_MODE) {
-            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(granted)
+            applyAnalyticsConsent(granted)
         }
+    }
+
+    /** Analytics, performance and crash reports only run after the user agrees. */
+    private fun applyAnalyticsConsent(granted: Boolean) {
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(granted)
+        com.google.firebase.analytics.FirebaseAnalytics.getInstance(this)
+            .setAnalyticsCollectionEnabled(granted)
+        com.google.firebase.perf.FirebasePerformance.getInstance().isPerformanceCollectionEnabled = granted
     }
 
     suspend fun needsConsent(): Boolean {
