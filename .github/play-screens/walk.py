@@ -36,17 +36,33 @@ def foreground():
     return m.group(1) if m else ""
 def relaunch():
     adb("shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(8)
-relaunch(); time.sleep(12); shot("launch")
+def clear_system_dialogs():
+    # A system dialog (default-app chooser, permission prompt) sits over the app: decline it.
+    for _ in range(3):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        xml = adb("shell", "cat", "/sdcard/ui.xml").stdout
+        try: root = ET.fromstring(xml[xml.find("<"):])
+        except Exception: return
+        pkgs = {e.get("package") for e in root.iter("node")}
+        if pkgs <= {pkg, "com.android.systemui", None}: return
+        for e in root.iter("node"):
+            t = (e.get("text") or "").strip()
+            if e.get("package") != pkg and re.match(r"^(cancel|not now|deny|don.t allow|no thanks)$", t, re.I):
+                m = list(map(int, re.findall(r"\d+", e.get("bounds", ""))))
+                adb("shell", "input", "tap", str((m[0] + m[2]) // 2), str((m[1] + m[3]) // 2)); time.sleep(3); break
+        else:
+            adb("shell", "input", "keyevent", "4"); time.sleep(3)
+relaunch(); time.sleep(12); shot("launch"); clear_system_dialogs(); shot("app")
 # Walk forward through onboarding-style buttons first.
-for _ in range(6):
+for _ in range(20):
     ns, _ = nodes(); fwd = [x for x in ns if FORWARD.match(x[0])]
     if not fwd: break
-    label, x, y = fwd[0]; adb("shell", "input", "tap", str(x), str(y)); time.sleep(5); shot("after_" + label)
+    label, x, y = fwd[0]; adb("shell", "input", "tap", str(x), str(y)); time.sleep(5); clear_system_dialogs(); shot("after_" + label)
 home, _ = nodes(); seen = set()
 for label, x, y in home[:14]:
     if label in seen or SKIP.search(label): continue
     seen.add(label)
-    if foreground() != pkg: relaunch()
+    if foreground() != pkg: relaunch(); clear_system_dialogs()
     adb("shell", "input", "tap", str(x), str(y)); time.sleep(5); shot(label)
     adb("shell", "input", "keyevent", "4"); time.sleep(3)
 for i in range(2):
