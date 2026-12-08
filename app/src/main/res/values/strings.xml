@@ -151,7 +151,7 @@
     <string name="settings_front_screen_flash">Front screen flash (lights up the screen)</string>
     <string name="settings_about">About</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_website_caption">Visit the website to learn more, view the privacy policy, and support the developer.</string>
+    <string name="about_website_caption">Visit the website to learn more and read the privacy policy.</string>
     <string name="about_visit_website">Visit Website</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_debug_caption">Debug builds only — daily quota also auto-resets to 15 each time it hits zero.</string>
@@ -231,7 +231,7 @@
     <string name="tutorial_step_gallery_title">Photo Gallery</string>
     <string name="tutorial_step_gallery_body">The **Gallery** stores captured photos, GIFs, and videos. Tap an item to preview it, upload it, or use the sharing options available for that media type.</string>
     <string name="tutorial_step_upload_title">Cloud Upload</string>
-    <string name="tutorial_step_upload_body">Tap **Upload** from a gallery item. By default, uploads use an anonymous temporary host; configure **Immich** in Settings if you want self-hosted storage.</string>
+    <string name="tutorial_step_upload_body">Photo links are off until you set them up. Configure **Immich** in Settings for your own storage, or turn on public links, which upload to an anonymous host where anyone with the link can view the photo.</string>
     <string name="tutorial_step_qr_title">QR Code Sharing</string>
     <string name="tutorial_step_qr_body">After an upload succeeds, the gallery detail shows a **QR code** for the uploaded URL. Guests can scan it to open the shared photo, GIF, or video.</string>
     <string name="tutorial_step_share_title">Sharing</string>
@@ -243,7 +243,7 @@
     <string name="tutorial_step_privacy_title">Privacy</string>
     <string name="tutorial_step_privacy_body">Photos and credentials are stored locally. Analytics and crash reporting only run if you allow them during the consent prompt.</string>
     <string name="tutorial_step_support_title">Support</string>
-    <string name="tutorial_step_support_body">Open **Settings → About** and tap **Visit Website**. From there you can learn more about the app and find the optional link to support the developer.</string>
+    <string name="tutorial_step_support_body">Open **Settings → About** to visit the website, read the privacy policy or change your ad privacy choices.</string>
 
     <!-- Privacy policy screen -->
     <string name="privacy_policy_title">Privacy Policy</string>
