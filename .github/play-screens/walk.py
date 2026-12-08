@@ -22,6 +22,9 @@ def nodes():
     for e in root.iter("node"):
         top = top or e.get("package", "")
         label = (e.get("text") or e.get("content-desc") or "").strip()
+        if not label:  # Compose and many views keep the words on a child of the clickable node
+            label = next(((c.get("text") or c.get("content-desc") or "").strip() for c in e.iter("node")
+                          if (c.get("text") or c.get("content-desc") or "").strip()), "")
         if e.get("clickable") == "true" and label and e.get("package") == pkg:
             m = re.findall(r"\d+", e.get("bounds", ""))
             if len(m) == 4:
