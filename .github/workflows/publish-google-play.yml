@@ -11,6 +11,14 @@ on:
         description: 'Release notes (leave blank to auto-generate from recent commits)'
         required: false
         type: string
+      release_status:
+        description: 'completed sends the release to review now; draft uploads it and waits in Play Console'
+        required: false
+        type: choice
+        default: draft
+        options:
+          - draft
+          - completed
 
 permissions:
   contents: read
@@ -140,7 +148,8 @@ jobs:
           packageName: com.charles.photobooth
           releaseFiles: app/build/outputs/bundle/playRelease/app-play-release.aab
           track: production
-          status: completed
+          status: ${{ inputs.release_status }}
+          changesNotSentForReview: ${{ inputs.release_status == 'draft' }}
           whatsNewDirectory: distribution/whatsnew
           mappingFile: app/build/outputs/mapping/playRelease/mapping.txt
 
