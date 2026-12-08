@@ -3,7 +3,7 @@
 Skips anything that could buy, send, delete or post. Usage: walk.py <package> <outdir>"""
 import re, subprocess, sys, time, xml.etree.ElementTree as ET
 pkg, out = sys.argv[1], sys.argv[2]
-SKIP = re.compile(r"buy|purchase|subscri|upgrade|remove ads|donat|send|delete|erase|clear|post|report|share|rate|review|privacy choices|policy|website|github|email|call|sign|uninstall|download", re.I)
+SKIP = re.compile(r"https?:|gclid|test ad|adchoices|buy|purchase|subscri|upgrade|remove ads|donat|send|delete|erase|clear|post|report|share|rate|review|privacy choices|policy|website|github|email|call|sign|uninstall|download", re.I)
 FORWARD = re.compile(r"^(next|continue|get started|start|skip|ok|got it|done|agree|accept|allow|close|not now|later|dismiss)$", re.I)
 def adb(*a, **k): return subprocess.run(["adb", *a], capture_output=True, text=k.get("text", True), timeout=60)
 n = [0]
@@ -31,8 +31,9 @@ def nodes():
                 x1, y1, x2, y2 = map(int, m); res.append((label, (x1 + x2) // 2, (y1 + y2) // 2))
     return res, top
 def foreground():
-    o = adb("shell", "dumpsys", "window").stdout
-    m = re.search(r"mCurrentFocus=.*?\{[^ ]+ [^ ]+ ([^/ ]+)/", o)
+    # The resumed activity is reliable; mCurrentFocus can name the launcher during transitions.
+    o = adb("shell", "dumpsys", "activity", "activities").stdout
+    m = re.search(r"(?:topResumedActivity|mResumedActivity|ResumedActivity)[:=].*?\{[^ ]+ [^ ]+ ([^/ ]+)/", o)
     return m.group(1) if m else ""
 def relaunch():
     adb("shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(8)
@@ -56,7 +57,11 @@ def clear_system_dialogs():
 # A slow CI emulator makes the launcher "not respond"; hide those dialogs so they do not cover the app.
 adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
 adb("shell", "input", "keyevent", "3"); time.sleep(20)
-relaunch(); time.sleep(12); shot("launch")
+relaunch()
+for _ in range(12):  # a cold start on the CI emulator can take a minute
+    if foreground() == pkg: break
+    time.sleep(5)
+shot("launch")
 print("foreground after launch:", foreground(), flush=True)
 crash = adb("logcat", "-d", "-b", "crash").stdout
 if crash.strip(): print("CRASH LOG\n" + crash[-6000:], flush=True)
