@@ -46,6 +46,7 @@ def clear_system_dialogs():
         except Exception: return
         pkgs = {e.get("package") for e in root.iter("node") if "inputmethod" not in (e.get("package") or "")}
         if pkgs <= {pkg, "com.android.systemui", None}: return
+        if pkg not in pkgs and all("launcher" in (p or "") or p in ("com.android.systemui", None) for p in pkgs): return  # nothing over the app; never press Back on the home screen
         for e in root.iter("node"):
             t = (e.get("text") or "").strip()
             if e.get("package") != pkg and re.match(r"^(cancel|not now|deny|don.t allow|no thanks|wait)$", t, re.I):
